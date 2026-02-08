@@ -27,12 +27,11 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'hand_wave_detection_node = human_utils.handwave_by_jw:main',
-            
-            'human_state_detector_node = human_utils.human_state_detector:main',
-            'hand_up_goal_monitor_node = human_utils.hand_up_goal_monitor:main',
-            'hand_up_goal_controller_node = human_utils.hand_up_goal_controller:main',
-            'save_current_pose_node = human_utils.save_current_pose:main',
+            'human_state_detector_git_node = human_utils.human_state_detector2:main',
+            'hand_up_publisher = human_utils.hand_up_publisher:main',
+            'hand_up_pose_sampler_node = human_utils.handup_sampler:main',
+            'human_following_node = human_utils.human_following_node:main',
+            'visual_align_node = human_utils.visual_align:main',
         ],
     },
 )

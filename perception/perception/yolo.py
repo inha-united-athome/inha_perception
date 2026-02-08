@@ -29,8 +29,8 @@ class YoloNode(Node):
         package_dir = get_package_share_directory(package_name)
 
         # Parameters
-        self.declare_parameter('image_topic', '/camera/camera/color/image_raw')
-        self.declare_parameter('image_type', 'raw')  # 'raw' or 'compressed'
+        self.declare_parameter('image_topic', '/camera/camera/color/image_raw/compressed')
+        self.declare_parameter('image_type', 'compressed')  # 'raw' or 'compressed'
         self.declare_parameter('set_segmentation', False)
         self.declare_parameter('confidence_threshold', 0.5)
 
@@ -219,15 +219,17 @@ class YoloNode(Node):
     def publish_output(self, img, detections_list, header):
         # self.get_logger().info(f"Detections: {len(detections_list)} objects detected.")
         # Publish debug image
-        # debug_image = self.bridge.cv2_to_imgmsg(img, 'bgr8')
+        # RGB -> BGR 변환 후 퍼블리시
+        img_bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
+        # debug_image = self.bridge.cv2_to_imgmsg(img_bgr, 'bgr8')
         debug_image = Image()
         debug_image.header = header
-        debug_image.height = img.shape[0]
-        debug_image.width = img.shape[1]
+        debug_image.height = img_bgr.shape[0]
+        debug_image.width = img_bgr.shape[1]
         debug_image.encoding = 'bgr8'
         debug_image.is_bigendian = 0
-        debug_image.step = img.shape[1] * 3  # width * channels
-        debug_image.data = img.tobytes()
+        debug_image.step = img_bgr.shape[1] * 3  # width * channels
+        debug_image.data = img_bgr.tobytes()
         self.debug_image_pub.publish(debug_image)
         
         # Publish Detection2DArray

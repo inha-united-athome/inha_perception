@@ -78,7 +78,7 @@ class GroundedSAM2Node(Node):
         
         # ==================== Parameters ====================
         self.declare_parameter('image_topic', '/camera/camera/color/image_raw')
-        self.declare_parameter('image_type', 'raw')  # 'raw' or 'compressed'
+        self.declare_parameter('image_type', 'raw')#'raw' or 'compressed'
         self.declare_parameter('search_timeout', 2.0)  # 탐색 타임아웃 (초)
         self.declare_parameter('box_threshold', 0.35)
         self.declare_parameter('text_threshold', 0.25)
@@ -93,7 +93,7 @@ class GroundedSAM2Node(Node):
         self.declare_parameter('camera_info_topic', '/camera/camera/depth/aligned_depth_to_color/camera_info')
         self.declare_parameter('enable_pointcloud', True)  # 포인트클라우드 생성 활성화
         self.declare_parameter('min_depth', 0.1)  # 최소 depth (m)
-        self.declare_parameter('max_depth', 2.0)  # 최대 depth (m)
+        self.declare_parameter('max_depth', 3.0)  # 최대 depth (m)
         self.declare_parameter('depth_scale', 0.001)  # depth 스케일 (mm -> m)
         
         self.image_topic = self.get_parameter('image_topic').get_parameter_value().string_value
